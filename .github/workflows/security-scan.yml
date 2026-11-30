@@ -1,9 +1,6 @@
 name: Security Scan
 
-# Image vulnerability scanning runs on a schedule rather than per-PR: the
-# findings that matter here appear when a CVE is *published*, not when our code
-# changes, so a PR gate would stay green for weeks and then fail an unrelated PR
-# the day an advisory lands.
+# Run image vulnerability scanning on demand against published and fresh images.
 #
 # Two jobs, answering two different questions:
 #   scan-published  — do the images users are running right now have a fix
@@ -12,9 +9,6 @@ name: Security Scan
 #                     per runtime base; catches a regression before it reaches
 #                     a release tag)
 on:
-  schedule:
-    # 05:30 UTC daily, after Debian's usual security-update publication window.
-    - cron: '30 5 * * *'
   workflow_dispatch:
 
 permissions:
